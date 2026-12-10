@@ -4,20 +4,27 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import vn.iotstar.entity.Category;
 import vn.iotstar.exception.ConflictException;
 import vn.iotstar.exception.NotFoundException;
 import vn.iotstar.model.CategoryForm;
 import vn.iotstar.repository.CategoryRepository;
+import vn.iotstar.repository.ProductRepository;
 
 @Service
 public class CategoryService {
     private final CategoryRepository categoryRepository;
+    private final ProductRepository productRepository;
     private final IStorageService storageService;
 
-    public CategoryService(CategoryRepository categoryRepository, IStorageService storageService) {
+    public CategoryService(
+            CategoryRepository categoryRepository,
+            ProductRepository productRepository,
+            IStorageService storageService) {
         this.categoryRepository = categoryRepository;
+        this.productRepository = productRepository;
         this.storageService = storageService;
     }
 
@@ -39,14 +46,15 @@ public class CategoryService {
     public Category create(CategoryForm form) {
         String name = form.getCategoryName().trim();
         ensureNameAvailable(name, null);
+
         Category category = new Category();
         category.setCategoryName(name);
-        String icon = saveFile(form);
-        category.setIcon(icon);
+        String filename = saveUploadedFile(form.getIcon());
+        category.setIcon(filename);
         try {
             return categoryRepository.save(category);
         } catch (RuntimeException e) {
-            storageService.delete(icon);
+            storageService.delete(filename);
             throw e;
         }
     }
@@ -57,17 +65,25 @@ public class CategoryService {
         String name = form.getCategoryName().trim();
         ensureNameAvailable(name, id);
         category.setCategoryName(name);
+
         String oldIcon = category.getIcon();
-        String newIcon = saveFile(form);
-        if (newIcon != null) category.setIcon(newIcon);
+        String newIcon = saveUploadedFile(form.getIcon());
+        if (newIcon != null) {
+            category.setIcon(newIcon);
+        }
         Category saved = categoryRepository.save(category);
-        if (newIcon != null && oldIcon != null) storageService.delete(oldIcon);
+        if (newIcon != null && oldIcon != null) {
+            storageService.delete(oldIcon);
+        }
         return saved;
     }
 
     @Transactional
     public void delete(Long id) {
         Category category = findById(id);
+        if (productRepository.existsByCategory_CategoryId(id)) {
+            throw new ConflictException("Delete or move this category's products before deleting it");
+        }
         categoryRepository.delete(category);
         storageService.delete(category.getIcon());
     }
@@ -80,10 +96,12 @@ public class CategoryService {
         });
     }
 
-    private String saveFile(CategoryForm form) {
-        if (form.getIcon() == null || form.getIcon().isEmpty()) return null;
-        String filename = storageService.getStorageFilename(form.getIcon());
-        storageService.store(form.getIcon(), filename);
+    private String saveUploadedFile(MultipartFile file) {
+        if (file == null || file.isEmpty()) {
+            return null;
+        }
+        String filename = storageService.getStorageFilename(file);
+        storageService.store(file, filename);
         return filename;
     }
 }
