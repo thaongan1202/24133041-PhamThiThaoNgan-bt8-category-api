@@ -1,13 +1,13 @@
-# Mục 2 — Category CRUD API + Swagger 3
+# Mục 2 và 4 — REST API, Swagger 3 và AJAX
 
-Project độc lập dành cho mục 2 của bài tập. API có thêm/sửa/xóa/xem Category, tìm kiếm và phân trang, upload icon tùy chọn. Swagger UI dùng springdoc-openapi.
+Mục 2 gồm Category CRUD và Swagger 3. Mục 4 bổ sung CRUD Product và các trang quản lý Category, Product gọi REST bằng AJAX.
 
 ## Chạy
 
 Mặc định project dùng tài khoản root và mật khẩu rỗng. Nếu MySQL trong DBeaver có mật khẩu, đặt biến môi trường rồi chạy từ thư mục này:
 
 ~~~~bash
-SPRING_DATASOURCE_PASSWORD='mat-khau-MySQL-cua-ban' ./mvnw spring-boot:run
+SPRING_DATASOURCE_PASSWORD='mat-khau-MySQL-cua-ban' mvn spring-boot:run
 ~~~~
 
 Swagger UI: http://localhost:8082/swagger-ui/index.html
@@ -21,3 +21,12 @@ Swagger UI: http://localhost:8082/swagger-ui/index.html
 - DELETE /api/category/{id}
 
 Các đường dẫn addCategory, getCategory, updateCategory và deleteCategory trong tài liệu học cũng được giữ lại.
+
+
+## Mục 4 — REST/AJAX
+
+- Quản lý Category: http://localhost:8082/manage/categories
+- Quản lý Product: http://localhost:8082/manage/products
+- Product REST: GET /api/product, GET /api/product/{id}, POST /api/product, PUT /api/product/{id}, DELETE /api/product/{id}.
+
+Thêm Category trước rồi tạo Product. Thử sửa, tìm kiếm, chuyển trang và xóa từ hai trang quản lý. Trong Developer Tools → Network, kiểm tra các thao tác gửi request đến /api/category và /api/product. Khi category còn sản phẩm, hãy chuyển hoặc xóa sản phẩm trước.

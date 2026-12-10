@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý Category</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" th:href="@{/}">Category API</a>
+        <nav>
+            <a th:href="@{/}">Trang chủ</a>
+            <a class="active" th:href="@{/manage/categories}">Quản lý Category</a>
+            <a th:href="@{/manage/products}">Quản lý Product</a>
+            <a href="/swagger-ui/index.html">Swagger</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="section-heading page-title">
+            <div>
+                <p class="eyebrow">REST API + AJAX</p>
+                <h1>Quản lý Category</h1>
+                <p class="muted">Thêm, sửa, xóa, tìm kiếm và phân trang category.</p>
+            </div>
+            <a class="button button-secondary" th:href="@{/manage/products}">Mở quản lý Product</a>
+        </div>
+
+        <section class="panel">
+            <h2 id="category-form-title">Thêm Category</h2>
+            <form id="category-form" class="form-grid" enctype="multipart/form-data">
+                <input type="hidden" id="category-id" name="categoryId">
+                <label>
+                    Tên category
+                    <input id="category-name" name="categoryName" required maxlength="200">
+                </label>
+                <label>
+                    Icon / ảnh (không bắt buộc)
+                    <input id="category-icon" name="icon" type="file" accept="image/*">
+                </label>
+                <div class="form-actions">
+                    <button id="category-submit" class="button" type="submit">Thêm Category</button>
+                    <button id="category-cancel" class="button button-light hidden" type="button">Hủy sửa</button>
+                </div>
+            </form>
+            <p id="category-message" class="message" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Danh sách Category</h2>
+                    <p id="category-count" class="muted"></p>
+                </div>
+                <form id="category-search" class="search-form">
+                    <input id="category-keyword" type="search" placeholder="Tìm theo tên">
+                    <button class="button button-secondary" type="submit">Tìm</button>
+                </form>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ID</th><th>Icon</th><th>Tên</th><th>Thao tác</th></tr></thead>
+                    <tbody id="category-rows"></tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <button id="category-prev" class="button button-light" type="button">Trước</button>
+                <span id="category-page" class="muted"></span>
+                <button id="category-next" class="button button-light" type="button">Sau</button>
+            </div>
+        </section>
+    </main>
+    <script th:src="@{/js/categories.js}"></script>
+</body>
+</html>

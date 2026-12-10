@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý Product</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" th:href="@{/}">Category API</a>
+        <nav>
+            <a th:href="@{/}">Trang chủ</a>
+            <a th:href="@{/manage/categories}">Quản lý Category</a>
+            <a class="active" th:href="@{/manage/products}">Quản lý Product</a>
+            <a href="/swagger-ui/index.html">Swagger</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="section-heading page-title">
+            <div>
+                <p class="eyebrow">REST API + AJAX</p>
+                <h1>Quản lý Product</h1>
+                <p class="muted">Thêm, sửa, xóa, tìm kiếm và phân trang sản phẩm theo category.</p>
+            </div>
+            <a class="button button-secondary" th:href="@{/manage/categories}">Mở quản lý Category</a>
+        </div>
+
+        <section class="panel">
+            <h2 id="product-form-title">Thêm Product</h2>
+            <form id="product-form" class="form-grid" enctype="multipart/form-data">
+                <input type="hidden" id="product-id" name="productId">
+                <label>
+                    Tên sản phẩm
+                    <input id="product-name" name="productName" required maxlength="500">
+                </label>
+                <label>
+                    Category
+                    <select id="product-category" name="categoryId" required></select>
+                </label>
+                <label>
+                    Số lượng
+                    <input id="product-quantity" name="quantity" type="number" min="0" value="0" required>
+                </label>
+                <label>
+                    Đơn giá
+                    <input id="product-price" name="unitPrice" type="number" min="0" step="0.01" required>
+                </label>
+                <label>
+                    Giảm giá (%)
+                    <input id="product-discount" name="discount" type="number" min="0" max="100" step="0.01" value="0" required>
+                </label>
+                <label>
+                    Trạng thái
+                    <select id="product-status" name="status">
+                        <option value="1">Đang bán</option>
+                        <option value="0">Ngừng bán</option>
+                    </select>
+                </label>
+                <label>
+                    Ảnh (không bắt buộc)
+                    <input id="product-image" name="imageFile" type="file" accept="image/*">
+                </label>
+                <label class="wide">
+                    Mô tả
+                    <textarea id="product-description" name="description" rows="3" required maxlength="500"></textarea>
+                </label>
+                <div class="form-actions wide">
+                    <button id="product-submit" class="button" type="submit">Thêm Product</button>
+                    <button id="product-cancel" class="button button-light hidden" type="button">Hủy sửa</button>
+                </div>
+            </form>
+            <p id="product-message" class="message" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Danh sách Product</h2>
+                    <p id="product-count" class="muted"></p>
+                </div>
+                <form id="product-search" class="search-form">
+                    <input id="product-keyword" type="search" placeholder="Tìm tên hoặc mô tả">
+                    <select id="product-filter-category"><option value="">Tất cả category</option></select>
+                    <button class="button button-secondary" type="submit">Tìm</button>
+                </form>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Ảnh</th><th>Tên</th><th>Category</th><th>Số lượng</th><th>Đơn giá</th><th>Giảm giá</th><th>Trạng thái</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody id="product-rows"></tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <button id="product-prev" class="button button-light" type="button">Trước</button>
+                <span id="product-page" class="muted"></span>
+                <button id="product-next" class="button button-light" type="button">Sau</button>
+            </div>
+        </section>
+    </main>
+    <script th:src="@{/js/products.js}"></script>
+</body>
+</html>
